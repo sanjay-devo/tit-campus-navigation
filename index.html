@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="TIT Bhopal Campus Navigation: key campus locations of Technocrats Institute of Technology, Bhopal and the graph algorithms used to find routes (BFS, DFS, Dijkstra, Shortest Path).">
+  <meta name="color-scheme" content="light dark">
+  <title>TIT Bhopal Campus Navigation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#home" aria-label="TIT Bhopal Campus Navigation, go to home">
+        <span class="brand-mark" aria-hidden="true">TIT</span>
+        <span class="brand-text">TIT Bhopal</span>
+      </a>
+      <nav class="site-nav" aria-label="Main navigation">
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#locations">Campus Locations</a></li>
+          <li><a href="#navigation">Navigation</a></li>
+          <li><a href="#algorithms">Algorithms</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HOME -->
+    <section id="home" class="hero" aria-labelledby="home-title">
+      <div class="container hero-inner">
+        <p class="eyebrow">Technocrats Institute of Technology, Bhopal</p>
+        <h1 id="home-title">TIT Bhopal Campus Navigation</h1>
+        <p class="lead">A simple guide to the main places on the TIT campus, and a plain explanation of the graph algorithms that apps use to find a route from one place to another.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#locations">Explore campus locations</a>
+          <a class="btn btn-soft" href="#algorithms">Learn the algorithms</a>
+        </div>
+
+        <div class="intro-grid">
+          <article class="stat-card">
+            <p class="stat-value">1999</p>
+            <p class="stat-label">Year TIT was established</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-value">RGPV</p>
+            <p class="stat-label">Affiliating university, AICTE approved</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-value">3</p>
+            <p class="stat-label">Streams: Engineering, MCA, MBA</p>
+          </article>
+          <article class="stat-card">
+            <p class="stat-value">Anand Nagar</p>
+            <p class="stat-label">In front of Hathaikheda Dam, Piplani, BHEL</p>
+          </article>
+        </div>
+
+        <div class="card intro-card">
+          <h2>About the campus</h2>
+          <p>Technocrats Institute of Technology (TIT) is part of the TIT Technocrats Group, whose colleges share a single campus at Anand Nagar, BHEL, Bhopal. The campus sits on the main route of Raisen Road, adjacent to Piplani and near the Indian Veterinary Research Institute.</p>
+          <p class="muted">Approximate distances: 6 km from Bhopal and Habibganj railway stations, 7 km from the bus stand, and 13 km from Bhopal Airport.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOCATIONS -->
+    <section id="locations" class="section" aria-labelledby="locations-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Section 01</p>
+          <h2 id="locations-title">Campus Locations</h2>
+          <p class="section-lead">Nine places students and visitors look for most. Figures marked <span class="tag">Group</span> are published for the whole TIT Group campus.</p>
+        </header>
+
+        <div class="card-grid">
+          <article class="card loc-card">
+            <div class="loc-head"><span class="loc-code" aria-hidden="true">MG</span><h3>Main Gate</h3></div>
+            <p>The entry point to the TIT campus, on the main route of Raisen Road in Anand Nagar.</p>
+            <dl class="info">
+              <div><dt>Address</dt><dd>P.B. No. 24, Post Piplani, BHEL, Bhopal 462021</dd></div>
+              <div><dt>Landmark</dt><dd>In front of Hathaikheda Dam</dd></div>
+            </dl>
+          </article>
+
+          <article class="card loc-card">
+            <div class="loc-head"><span class="loc-code" aria-hidden="true">AD</span><h3>Administrative Block</h3></div>
+            <p>The institute's administration, where admission and office enquiries are handled.</p>
+            <dl class="info">
+              <div><dt>Director</dt><dd>Dr. Vikas Gupta</dd></div>
+              <div><dt>Admission enquiry</dt><dd><a href="tel:+917552751679">+91 755 2751679</a></dd></div>
+            </dl>
+          </article>
+
+          <article class="card loc-card">
+            <div class="loc-head"><span class="loc-code" aria-hidden="true">AC</span><h3>Academic Blocks</h3></div>
+            <p>Classrooms, tutorial rooms and seminar halls for Engineering, MCA and MBA programmes.</p>
+            <dl class="info">
+              <div><dt>Smart classrooms</dt><dd>337 <span class="tag">Group</span></dd></div>
+              <div><dt>Seminar halls</dt><dd>26 <span class="tag">Group</span></dd></div>
+            </dl>
+          </article>
+
+          <article class="card loc-card">
+            <div class="loc-head"><span class="loc-code" aria-hidden="true">CS</span><h3>Computer Science Department</h3></div>
+            <p>The Department of Computer Science and Engineering, offering B.Tech and M.Tech programmes under RGPV.</p>
+            <dl class="info">
+              <div><dt>Head of Department</dt><dd>Dr. Kiran Pandey</dd></div>
+              <div><dt>Industry tie-up</dt><dd>Red Hat Academy (RHCSA)</dd></div>
+            </dl>
+          </article>
+
+          <article class="card loc-card">
+            <div class="loc-head"><span class="loc-code" aria-hidden="true">LB</span><h3>Library</h3></div>
+            <p>A fully classified and automated library for Engineering, M.Tech, MBA and MCA students, with DELNET and e-journal access.</p>
+            <dl class="info">
+              <div><dt>Collection</dt><dd>48,000+ books, 425+ online journals</dd></div>
+              <div><dt>Area</dt><dd>6,950 sq. ft.</dd></div>
+            </dl>
+          </article>
+
+          <article class="card loc-card">
+            <div class="loc-head"><span class="loc-code" aria-hidden="true">CL</span><h3>Computer Labs</h3></div>
+            <p>Hi-tech labs with HP, Lenovo and Apple machines on a dedicated leased-line connection.</p>
+            <dl class="info">
+              <div><dt>Computers</dt><dd>5,915 <span class="tag">Group</span></dd></div>
+              <div><dt>Internet</dt><dd>552 Mbps leased line <span class="tag">Group</span></dd></div>
+            </dl>
+          </article>
+
+          <article class="card loc-card">
+            <div class="loc-head"><span class="loc-code" aria-hidden="true">CN</span><h3>Canteen</h3></div>
+            <p>A centrally located canteen with spacious seating, serving refreshments, beverages and a varied lunch menu at affordable rates.</p>
+            <dl class="info">
+              <div><dt>Position</dt><dd>Centrally located</dd></div>
+              <div><dt>Serves</dt><dd>Snacks, beverages, lunch</dd></div>
+            </dl>
+          </article>
+
+          <article class="card loc-card">
+            <div class="loc-head"><span class="loc-code" aria-hidden="true">AU</span><h3>Auditorium</h3></div>
+            <p>The main hall for events, seminars, placement days and graduation ceremonies.</p>
+            <dl class="info">
+              <div><dt>Seating capacity</dt><dd>1,500 students <span class="tag">Group</span></dd></div>
+              <div><dt>Used for</dt><dd>Events and seminars</dd></div>
+            </dl>
+          </article>
+
+          <article class="card loc-card">
+            <div class="loc-head"><span class="loc-code" aria-hidden="true">PK</span><h3>Parking Area</h3></div>
+            <p>The area for visitors' vehicles and the campus transport buses that connect TIT with the city.</p>
+            <dl class="info">
+              <div><dt>Bus fleet</dt><dd>115 buses <span class="tag">Group</span></dd></div>
+              <div><dt>Access</dt><dd>Through the Main Gate</dd></div>
+            </dl>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- NAVIGATION -->
+    <section id="navigation" class="section section-alt" aria-labelledby="navigation-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Section 02</p>
+          <h2 id="navigation-title">Campus Navigation Graph</h2>
+          <p class="section-lead">To find routes, the campus is modelled as a graph: each place is a <strong>node</strong> and each walkable link between two places is an <strong>edge</strong>. The number on an edge is its <strong>weight</strong>, the cost of walking it.</p>
+        </header>
+
+        <div class="nav-layout">
+          <figure class="card graph-card">
+            <svg class="graph" viewBox="90 40 630 400" role="img" aria-labelledby="graph-title graph-desc">
+              <title id="graph-title">Campus navigation graph</title>
+              <desc id="graph-desc">Nine campus locations joined by ten weighted edges. Main Gate connects to Parking (2) and Administrative Block (3). Administrative Block connects to Academic Blocks (2) and Auditorium (5). Academic Blocks connects to CSE Department (1), Library (2) and Canteen (3). CSE Department connects to Computer Labs (1). Library connects to Canteen (2). Canteen connects to Auditorium (2).</desc>
+              <g class="edges">
+                <line x1="400" y1="410" x2="170" y2="410"/>
+                <line x1="400" y1="410" x2="400" y2="300"/>
+                <line x1="400" y1="300" x2="400" y2="190"/>
+                <line x1="400" y1="300" x2="170" y2="190"/>
+                <line x1="400" y1="190" x2="630" y2="250"/>
+                <line x1="400" y1="190" x2="580" y2="70"/>
+                <line x1="400" y1="190" x2="290" y2="70"/>
+                <line x1="630" y1="250" x2="630" y2="400"/>
+                <line x1="580" y1="70"  x2="290" y2="70"/>
+                <line x1="290" y1="70"  x2="170" y2="190"/>
+              </g>
+              <g class="weights">
+                <g><circle cx="285" cy="410" r="15"/><text x="285" y="415">2</text></g>
+                <g><circle cx="400" cy="355" r="15"/><text x="400" y="360">3</text></g>
+                <g><circle cx="400" cy="245" r="15"/><text x="400" y="250">2</text></g>
+                <g><circle cx="285" cy="245" r="15"/><text x="285" y="250">5</text></g>
+                <g><circle cx="515" cy="220" r="15"/><text x="515" y="225">1</text></g>
+                <g><circle cx="490" cy="130" r="15"/><text x="490" y="135">2</text></g>
+                <g><circle cx="345" cy="130" r="15"/><text x="345" y="135">3</text></g>
+                <g><circle cx="630" cy="325" r="15"/><text x="630" y="330">1</text></g>
+                <g><circle cx="435" cy="70"  r="15"/><text x="435" y="75">2</text></g>
+                <g><circle cx="230" cy="130" r="15"/><text x="230" y="135">2</text></g>
+              </g>
+              <g class="nodes">
+                <g class="node node-start"><rect x="330" y="390" width="140" height="40" rx="20"/><text x="400" y="415">Main Gate</text></g>
+                <g class="node"><rect x="105" y="390" width="130" height="40" rx="20"/><text x="170" y="415">Parking</text></g>
+                <g class="node"><rect x="325" y="280" width="150" height="40" rx="20"/><text x="400" y="305">Admin Block</text></g>
+                <g class="node"><rect x="315" y="170" width="170" height="40" rx="20"/><text x="400" y="195">Academic Blocks</text></g>
+                <g class="node"><rect x="100" y="170" width="140" height="40" rx="20"/><text x="170" y="195">Auditorium</text></g>
+                <g class="node"><rect x="225" y="50"  width="130" height="40" rx="20"/><text x="290" y="75">Canteen</text></g>
+                <g class="node"><rect x="515" y="50"  width="130" height="40" rx="20"/><text x="580" y="75">Library</text></g>
+                <g class="node"><rect x="560" y="230" width="140" height="40" rx="20"/><text x="630" y="255">CSE Dept</text></g>
+                <g class="node node-end"><rect x="550" y="380" width="160" height="40" rx="20"/><text x="630" y="405">Computer Labs</text></g>
+              </g>
+            </svg>
+            <figcaption>A teaching model of how the nine places link up. It is not a surveyed map: edge weights are example walking costs used for the algorithm examples below.</figcaption>
+          </figure>
+
+          <div class="nav-side">
+            <article class="card">
+              <h3>Connections</h3>
+              <ul class="adj-list">
+                <li><span>Main Gate</span><span>Parking 2, Admin Block 3</span></li>
+                <li><span>Admin Block</span><span>Academic Blocks 2, Auditorium 5</span></li>
+                <li><span>Academic Blocks</span><span>CSE Dept 1, Library 2, Canteen 3</span></li>
+                <li><span>CSE Dept</span><span>Computer Labs 1</span></li>
+                <li><span>Library</span><span>Canteen 2</span></li>
+                <li><span>Canteen</span><span>Auditorium 2</span></li>
+              </ul>
+            </article>
+
+            <article class="card">
+              <h3>How to move between places</h3>
+              <ol class="steps">
+                <li>Start at your current node, for example the Main Gate.</li>
+                <li>You can only walk along an edge to a directly connected place.</li>
+                <li>To reach a place that is not connected, pass through the places in between.</li>
+                <li>Add the edge weights on the way. The route with the smallest total is the shortest.</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ALGORITHMS -->
+    <section id="algorithms" class="section" aria-labelledby="algorithms-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Section 03</p>
+          <h2 id="algorithms-title">Core Algorithms</h2>
+          <p class="section-lead">Four ideas behind every route finder. Each example runs on the campus graph above, starting from the Main Gate.</p>
+        </header>
+
+        <div class="algo-grid">
+          <article class="card algo-card">
+            <p class="algo-num">01</p>
+            <h3>BFS <span class="muted">Breadth First Search</span></h3>
+            <p>Explores the graph level by level: first every place one step away, then every place two steps away, and so on.</p>
+            <h4>Working principle</h4>
+            <p>Uses a <strong>queue</strong> (first in, first out). Visit a node, add its unvisited neighbours to the back of the queue, then take the next node from the front.</p>
+            <h4>Example from Main Gate</h4>
+            <ol class="levels">
+              <li><span class="lvl">Level 0</span><span class="chips"><span class="chip">Main Gate</span></span></li>
+              <li><span class="lvl">Level 1</span><span class="chips"><span class="chip">Parking</span><span class="chip">Admin Block</span></span></li>
+              <li><span class="lvl">Level 2</span><span class="chips"><span class="chip">Academic Blocks</span><span class="chip">Auditorium</span></span></li>
+              <li><span class="lvl">Level 3</span><span class="chips"><span class="chip">CSE Dept</span><span class="chip">Library</span><span class="chip">Canteen</span></span></li>
+              <li><span class="lvl">Level 4</span><span class="chips"><span class="chip">Computer Labs</span></span></li>
+            </ol>
+            <p class="note">Best for: the route with the fewest stops when every edge counts the same.</p>
+          </article>
+
+          <article class="card algo-card">
+            <p class="algo-num">02</p>
+            <h3>DFS <span class="muted">Depth First Search</span></h3>
+            <p>Goes as deep as possible along one path, and only backtracks when it reaches a place with no new neighbours.</p>
+            <h4>Working principle</h4>
+            <p>Uses a <strong>stack</strong> (last in, first out) or recursion. Visit a node, move to its first unvisited neighbour, and step back when stuck.</p>
+            <h4>Example from Main Gate</h4>
+            <ol class="path">
+              <li>Main Gate</li><li>Parking</li><li class="back">back</li><li>Admin Block</li><li>Academic Blocks</li><li>CSE Dept</li><li>Computer Labs</li><li class="back">back</li><li>Library</li><li>Canteen</li><li>Auditorium</li>
+            </ol>
+            <p class="note">Best for: checking if a place is reachable at all, and exploring every route.</p>
+          </article>
+
+          <article class="card algo-card">
+            <p class="algo-num">03</p>
+            <h3>Dijkstra's Algorithm</h3>
+            <p>Finds the cheapest distance from one start place to every other place when edges have different weights.</p>
+            <h4>Working principle</h4>
+            <p>Give the start distance 0 and the rest infinity. Repeatedly pick the unvisited place with the smallest distance, then <strong>relax</strong> its edges: if going through it is cheaper, update the neighbour's distance.</p>
+            <h4>Final distances from Main Gate</h4>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th scope="col">Place</th><th scope="col">Distance</th><th scope="col">Reached via</th></tr></thead>
+                <tbody>
+                  <tr><td>Main Gate</td><td>0</td><td>Start</td></tr>
+                  <tr><td>Parking</td><td>2</td><td>Main Gate</td></tr>
+                  <tr><td>Admin Block</td><td>3</td><td>Main Gate</td></tr>
+                  <tr><td>Academic Blocks</td><td>5</td><td>Admin Block</td></tr>
+                  <tr><td>CSE Dept</td><td>6</td><td>Academic Blocks</td></tr>
+                  <tr><td>Library</td><td>7</td><td>Academic Blocks</td></tr>
+                  <tr><td>Computer Labs</td><td>7</td><td>CSE Dept</td></tr>
+                  <tr><td>Auditorium</td><td>8</td><td>Admin Block</td></tr>
+                  <tr><td>Canteen</td><td>8</td><td>Academic Blocks</td></tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="note">Works only with non-negative weights, which walking distances always are.</p>
+          </article>
+
+          <article class="card algo-card">
+            <p class="algo-num">04</p>
+            <h3>Shortest Path</h3>
+            <p>The route between two places whose edge weights add up to the smallest total. BFS gives it for equal weights, Dijkstra for different weights.</p>
+            <h4>Working principle</h4>
+            <p>Run the search, remember which place each node was reached from, then trace back from the destination to the start.</p>
+            <h4>Example: Main Gate to Computer Labs</h4>
+            <ol class="path path-route">
+              <li>Main Gate</li><li>Admin Block</li><li>Academic Blocks</li><li>CSE Dept</li><li>Computer Labs</li>
+            </ol>
+            <p class="sum">Total cost: 3 + 2 + 1 + 1 = <strong>7</strong></p>
+            <p class="note">Any other route to Computer Labs costs more, so this one is the shortest.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section id="about" class="section section-alt" aria-labelledby="about-title">
+      <div class="container">
+        <header class="section-head">
+          <p class="eyebrow">Section 04</p>
+          <h2 id="about-title">About</h2>
+        </header>
+        <div class="about-grid">
+          <article class="card">
+            <h3>Project name</h3>
+            <p>TIT Bhopal Campus Navigation</p>
+          </article>
+          <article class="card">
+            <h3>Institution</h3>
+            <p>Technocrats Institute of Technology, Bhopal</p>
+            <p class="muted">Anand Nagar, in front of Hathaikheda Dam, Post Piplani, BHEL, Bhopal 462021</p>
+          </article>
+          <article class="card">
+            <h3>Purpose</h3>
+            <p>To help students and visitors find important places on campus, and to explain in simple words how BFS, DFS, Dijkstra's algorithm and shortest path work in route finding.</p>
+          </article>
+          <article class="card">
+            <h3>Information sources</h3>
+            <ul class="src-list">
+              <li><a href="https://technocratsbhopal.net/">TIT official website</a></li>
+              <li><a href="https://technocratsbhopal.net/location">TIT location page</a></li>
+              <li><a href="https://technocratsbhopal.net/library">TIT library page</a></li>
+              <li><a href="https://technocratsgroup.edu.in/">TIT Technocrats Group website</a></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>TIT Bhopal Campus Navigation. Built with HTML and CSS only.</p>
+      <a class="btn btn-soft btn-sm" href="#home">Back to top</a>
+    </div>
+  </footer>
+</body>
+</html>
