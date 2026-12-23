@@ -6,10 +6,10 @@
 
 **Campus locations + the graph algorithms behind route finding**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Website-0d0d0d?style=for-the-badge)](https://sanjay-devo.github.io/tit-campus-navigation/)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Website-318616?style=for-the-badge)](https://sanjay-devo.github.io/tit-campus-navigation/)
 
-![HTML5](https://img.shields.io/badge/HTML5-0d0d0d?style=flat-square&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-0d0d0d?style=flat-square&logo=css3&logoColor=white)
+![HTML5](https://img.shields.io/badge/HTML5-f8cb46?style=flat-square&logo=html5&logoColor=white)
+![CSS3](https://img.shields.io/badge/CSS3-318616?style=flat-square&logo=css3&logoColor=white)
 ![No JavaScript](https://img.shields.io/badge/JavaScript-none-5d5d5d?style=flat-square)
 ![Responsive](https://img.shields.io/badge/Responsive-all%20devices-5d5d5d?style=flat-square)
 
@@ -54,7 +54,8 @@
 | Structure | **HTML5** (semantic tags) |
 | Styling | **CSS3**: Flexbox, Grid, Media Queries |
 | Graph diagram | Inline **SVG** |
-| Theme | Light + Dark via `prefers-color-scheme` |
+| Design | Blinkit design.md: yellow `#f8cb46` banners, leaf green `#318616` actions, soft 12px tiles |
+| Font | Be Vietnam Pro (open match for Okra) |
 | Hosting | **GitHub Pages** |
 | JavaScript / Backend | ❌ None |
 
@@ -145,12 +146,13 @@ Each **place = node**, each **walkable link = edge**, each **number = weight** (
 
 | Screen | Layout |
 |--------|--------|
-| 🖥️ Desktop (≥1100px) | 3-column cards, graph + side panel |
-| 💻 Laptop / Tablet (≤1100px) | 2-column cards, graph full width |
-| 📱 Mobile (≤600px) | 1 column, swipeable pill nav |
+| 🖥️ Desktop (>1020px) | 3-column tiles, graph + side panel, top nav |
+| 💻 Laptop (≤1020px) | 2-column tiles, graph full width |
+| 📲 Tablet (≤820px) | app-style bottom tab bar (Home · Places · Graph · Algorithms · About) |
+| 📱 Mobile (≤600px) | 1 column, portrait (vertical) graph |
 | 📱 Small phones (≤380px) | stacked info rows, no horizontal scroll |
 
-**Accessibility:** semantic HTML · skip link · proper headings · visible keyboard focus · SVG with title/description · high-contrast monochrome · dark mode.
+**Accessibility:** semantic HTML · skip link · proper headings · visible keyboard focus · SVG with title/description · visible green focus ring · 44px+ touch targets · safe-area aware bottom bar.
 
 `Slide 9 / 10`
 
