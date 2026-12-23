@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="assets/images/tit-logo.webp" alt="TIT logo" width="360">
+
 # 🧭 TIT Bhopal Campus Navigation
 
 ### Technocrats Institute of Technology, Bhopal
@@ -53,7 +55,8 @@
 |-------|------|
 | Structure | **HTML5** (semantic tags) |
 | Styling | **CSS3**: Flexbox, Grid, Media Queries |
-| Graph diagram | Inline **SVG** |
+| Route map | Inline **SVG** with real campus photos as nodes |
+| Images | Real TIT logo + campus photos in `assets/images/` (WebP) |
 | Design | Blinkit design.md: yellow `#f8cb46` banners, leaf green `#318616` actions, soft 12px tiles |
 | Font | Be Vietnam Pro (open match for Okra) |
 | Hosting | **GitHub Pages** |
@@ -67,12 +70,11 @@
 
 ```
 ┌──────────────────────────────────────────────┐
-│  Header  →  Home · Locations · Navigation ·   │
-│             Algorithms · About                │
+│  Header  →  official TIT logo (no menu bar)   │
 ├──────────────────────────────────────────────┤
 │  01  Home              intro + campus facts   │
 │  02  Campus Locations  9 location cards       │
-│  03  Navigation Graph  SVG graph + steps      │
+│  03  Route Map         photo graph + steps    │
 │  04  Core Algorithms   BFS · DFS · Dijkstra · │
 │                        Shortest Path          │
 │  05  About             project + sources      │
@@ -103,9 +105,10 @@
 
 ---
 
-## 🕸️ Slide 7 — Navigation Graph
+## 🕸️ Slide 7 — Campus Route Map
 
-Each **place = node**, each **walkable link = edge**, each **number = weight** (example walking cost).
+Each **photo = a place (node)**, each **line = a walkable link (edge)**, each **number = walking cost (weight)**.
+The **green path** with step numbers 1→5 is the shortest walk: Main Gate → Admin Block → Academic Blocks → CSE Dept → Computer Labs = **7**.
 
 ```
         Canteen ──2── Library
@@ -148,11 +151,11 @@ Each **place = node**, each **walkable link = edge**, each **number = weight** (
 |--------|--------|
 | 🖥️ Desktop (>1020px) | 3-column tiles, graph + side panel, top nav |
 | 💻 Laptop (≤1020px) | 2-column tiles, graph full width |
-| 📲 Tablet (≤820px) | app-style bottom tab bar (Home · Places · Graph · Algorithms · About) |
-| 📱 Mobile (≤600px) | 1 column, portrait (vertical) graph |
+| 📲 Tablet (≤820px) | photo on top of the hero, single-column algorithms |
+| 📱 Mobile (≤600px) | 1 column, portrait (vertical) route map |
 | 📱 Small phones (≤380px) | stacked info rows, no horizontal scroll |
 
-**Accessibility:** semantic HTML · skip link · proper headings · visible keyboard focus · SVG with title/description · visible green focus ring · 44px+ touch targets · safe-area aware bottom bar.
+**Accessibility:** semantic HTML · skip link · proper headings · visible keyboard focus · SVG with title/description · visible green focus ring · 44px+ touch targets.
 
 `Slide 9 / 10`
 
@@ -166,9 +169,10 @@ Each **place = node**, each **walkable link = edge**, each **number = weight** (
 
 ```
 tit-campus-navigation/
-├── index.html   → all content
-├── style.css    → all styling + media queries
-└── README.md    → this presentation
+├── index.html        → all content
+├── style.css         → all styling + media queries
+├── README.md         → this presentation
+└── assets/images/    → TIT logo + real campus photos
 ```
 
 | | |
@@ -176,7 +180,7 @@ tit-campus-navigation/
 | **Project** | TIT Bhopal Campus Navigation |
 | **Institution** | Technocrats Institute of Technology, Bhopal |
 | **Purpose** | Help students and visitors find campus places and learn route-finding algorithms |
-| **Sources** | [technocratsbhopal.net](https://technocratsbhopal.net/) · [technocratsgroup.edu.in](https://technocratsgroup.edu.in/) |
+| **Sources** | [technocratsbhopal.net](https://technocratsbhopal.net/) · [technocratsgroup.edu.in](https://technocratsgroup.edu.in/) · photos: [Collegedunia TIT gallery](https://collegedunia.com/college/15442-technocrats-institute-of-technology-tit-bhopal/gallery) |
 
 <div align="center">
 
