@@ -2,7 +2,7 @@
 
 <img src="assets/images/tit-logo.webp" alt="TIT logo" width="360">
 
-# 🧭 TIT Bhopal Campus Navigation
+#  TIT Bhopal Campus Navigation
 
 ### Technocrats Institute of Technology, Bhopal
 
@@ -21,7 +21,7 @@
 
 ---
 
-## 📌 Slide 2 — Problem Statement
+##  Slide 2 — Problem Statement
 
 > New students and visitors at TIT Bhopal often don't know **where** important places are, or **how** to get from one place to another.
 
@@ -35,7 +35,7 @@
 
 ---
 
-## 🎯 Slide 3 — Objectives
+##  Slide 3 — Objectives
 
 | # | Objective |
 |---|-----------|
@@ -49,7 +49,7 @@
 
 ---
 
-## 🛠️ Slide 4 — Tech Stack
+##  Slide 4 — Tech Stack
 
 | Layer | Used |
 |-------|------|
@@ -66,7 +66,7 @@
 
 ---
 
-## 🗂️ Slide 5 — Website Sections
+##  Slide 5 — Website Sections
 
 ```
 ┌──────────────────────────────────────────────┐
@@ -85,7 +85,7 @@
 
 ---
 
-## 🏫 Slide 6 — Campus Locations
+##  Slide 6 — Campus Locations
 
 | Code | Location | Key verified info |
 |------|----------|-------------------|
@@ -105,7 +105,7 @@
 
 ---
 
-## 🕸️ Slide 7 — Campus Route Map
+##  Slide 7 — Campus Route Map
 
 Each **photo = a place (node)**, each **line = a walkable link (edge)**, each **number = walking cost (weight)**.
 The **green path** with step numbers 1→5 is the shortest walk: Main Gate → Admin Block → Academic Blocks → CSE Dept → Computer Labs = **7**.
@@ -132,7 +132,7 @@ The **green path** with step numbers 1→5 is the shortest walk: Main Gate → A
 
 ---
 
-## ⚙️ Slide 8 — Core Algorithms
+##  Slide 8 — Core Algorithms
 
 | Algorithm | Data structure | Idea | Example from Main Gate |
 |-----------|---------------|------|------------------------|
@@ -145,7 +145,7 @@ The **green path** with step numbers 1→5 is the shortest walk: Main Gate → A
 
 ---
 
-## 📱 Slide 9 — Responsive & Accessible
+##  Slide 9 — Responsive & Accessible
 
 | Screen | Layout |
 |--------|--------|
@@ -161,7 +161,7 @@ The **green path** with step numbers 1→5 is the shortest walk: Main Gate → A
 
 ---
 
-## 🚀 Slide 10 — Run & Project Info
+##  Slide 10 — Run & Project Info
 
 **Live:** https://sanjay-devo.github.io/tit-campus-navigation/
 
