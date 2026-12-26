@@ -182,7 +182,7 @@ strong { font-weight: 700; }
 .section-alt { background: var(--base); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .section-head { margin-bottom: clamp(22px, 3vw, 34px); max-width: 720px; }
 .sec-n { display: inline-grid; place-items: center; height: 22px; padding: 0 6px; border-radius: var(--r-xs); background: var(--ink); color: var(--yellow); letter-spacing: .04em; }
-.section-head h2 { margin-top: 10px; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -.02em; font-weight: 800; }
+.section-head h2 { margin-top: 0; font-size: clamp(26px, 3.4vw, 38px); line-height: 1.1; letter-spacing: -.02em; font-weight: 800; }
 .section-lead { margin-top: 10px; color: var(--body); }
 .hl { color: var(--green); }
 
