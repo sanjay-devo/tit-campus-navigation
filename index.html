@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="TIT Bhopal Campus Navigation: key campus locations of Technocrats Institute of Technology, Bhopal and the graph algorithms used to find routes (BFS, DFS, Dijkstra, Shortest Path).">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#f8cb46">
+  <meta name="theme-color" content="#1f1f1f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
@@ -20,7 +20,7 @@
       <a class="brand" href="#home" aria-label="Technocrats Institute of Technology, Bhopal: back to top">
         <img class="brand-logo" src="assets/images/tit-logo.webp" width="700" height="187" alt="Technocrats Institute of Technology logo">
       </a>
-      <span class="header-tag">Campus Navigation</span>
+      <span class="header-tag"><span class="code code-sm" aria-hidden="true">TIT</span>Campus Navigation</span>
     </div>
   </header>
 
@@ -28,46 +28,43 @@
 
     <!-- HOME -->
     <section id="home" class="hero" aria-labelledby="home-title">
-      <div class="container hero-inner">
-        <div class="banner">
-        <div class="banner-text">
-        <p class="eyebrow">Technocrats Institute of Technology, Bhopal</p>
-        <h1 id="home-title">TIT Bhopal Campus Navigation</h1>
-        <p class="lead">A simple guide to the main places on the TIT campus, and a plain explanation of the graph algorithms that apps use to find a route from one place to another.</p>
-        <div class="hero-actions">
-          <a class="btn btn-primary" href="#locations">Explore campus locations</a>
-          <a class="btn btn-outline" href="#navigation">See the route map</a>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Technocrats Institute of Technology, Bhopal</p>
+          <h1 id="home-title">TIT Bhopal Campus Navigation</h1>
+          <p class="lead">A simple guide to the main places on the TIT campus, and a plain explanation of the graph algorithms that apps use to find a route from one place to another.</p>
+
+          <a class="board" href="#navigation" aria-label="Shortest route from Main Gate to Computer Labs, total walking cost 7. Open the route map.">
+            <span class="board-top">
+              <span><span class="board-k">From</span> Main Gate</span>
+              <span class="board-arrow" aria-hidden="true">&rarr;</span>
+              <span><span class="board-k">To</span> Computer Labs</span>
+              <span class="board-cost">Cost <strong>7</strong></span>
+            </span>
+            <ol class="board-line"><li><span class="code code-sm">MG</span><span class="stop-name">Main Gate</span></li><li><span class="code code-sm">AD</span><span class="stop-name">Admin Block</span></li><li><span class="code code-sm">AC</span><span class="stop-name">Academic Blocks</span></li><li><span class="code code-sm">CS</span><span class="stop-name">CSE Dept</span></li><li><span class="code code-sm">CL</span><span class="stop-name">Computer Labs</span></li></ol>
+            <span class="board-cta">See the route map <span aria-hidden="true">&darr;</span></span>
+          </a>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#locations">Explore campus locations</a>
+            <a class="btn btn-ghost" href="#algorithms">How routes are found</a>
+          </div>
         </div>
-        </div>
-        <figure class="banner-photo">
+
+        <figure class="hero-photo">
           <img src="assets/images/campus-aerial.webp" width="1200" height="600" alt="Aerial view of the TIT Group campus at Anand Nagar, Bhopal">
+          <figcaption>Anand Nagar, in front of Hathaikheda Dam, Piplani, BHEL</figcaption>
         </figure>
-        </div>
+      </div>
 
-        <div class="intro-grid">
-          <article class="stat-card">
-            <p class="stat-value">1999</p>
-            <p class="stat-label">Year TIT was established</p>
-          </article>
-          <article class="stat-card">
-            <p class="stat-value">RGPV</p>
-            <p class="stat-label">Affiliating university, AICTE approved</p>
-          </article>
-          <article class="stat-card">
-            <p class="stat-value">3</p>
-            <p class="stat-label">Streams: Engineering, MCA, MBA</p>
-          </article>
-          <article class="stat-card">
-            <p class="stat-value">Anand Nagar</p>
-            <p class="stat-label">In front of Hathaikheda Dam, Piplani, BHEL</p>
-          </article>
-        </div>
-
-        <div class="card intro-card">
-          <h2>About the campus</h2>
-          <p>Technocrats Institute of Technology (TIT) is part of the TIT Technocrats Group, whose colleges share a single campus at Anand Nagar, BHEL, Bhopal. The campus sits on the main route of Raisen Road, adjacent to Piplani and near the Indian Veterinary Research Institute.</p>
-          <p class="muted">Approximate distances: 6 km from Bhopal and Habibganj railway stations, 7 km from the bus stand, and 13 km from Bhopal Airport.</p>
-        </div>
+      <div class="container">
+        <dl class="facts">
+          <div><dt>Established</dt><dd>1999</dd></div>
+          <div><dt>Affiliation</dt><dd>RGPV, AICTE approved</dd></div>
+          <div><dt>Streams</dt><dd>Engineering, MCA, MBA</dd></div>
+          <div><dt>Getting here</dt><dd>6 km from Bhopal and Habibganj stations, 7 km from the bus stand, 13 km from the airport <span class="approx">approx.</span></dd></div>
+        </dl>
+        <p class="about-campus">Technocrats Institute of Technology (TIT) is part of the TIT Technocrats Group, whose colleges share a single campus at Anand Nagar, BHEL, Bhopal. The campus sits on the main route of Raisen Road, adjacent to Piplani and near the Indian Veterinary Research Institute.</p>
       </div>
     </section>
 
@@ -75,102 +72,103 @@
     <section id="locations" class="section" aria-labelledby="locations-title">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow">Section 01</p>
+          <p class="eyebrow"><span class="sec-n">01</span>Directory</p>
           <h2 id="locations-title">Campus Locations</h2>
-          <p class="section-lead">Nine places students and visitors look for most. Figures marked <span class="tag">Group</span> are published for the whole TIT Group campus.</p>
+          <p class="section-lead">Nine places students and visitors look for most, with the walking cost from the Main Gate on the right. Figures marked <span class="tag" title="Figure for the whole TIT Group campus">Group</span> are published for the whole TIT Group campus.</p>
         </header>
 
-        <div class="card-grid">
-          <article class="card loc-card">
-            <img class="loc-photo" src="assets/images/main-gate.webp" width="800" height="500" loading="lazy" alt="TIT main entrance gate with the Technocrats arch">
-            <div class="loc-head"><span class="loc-code" aria-hidden="true">MG</span><h3>Main Gate</h3></div>
-            <p>The entry point to the TIT campus, on the main route of Raisen Road in Anand Nagar.</p>
-            <dl class="info">
-              <div><dt>Address</dt><dd>P.B. No. 24, Post Piplani, BHEL, Bhopal 462021</dd></div>
-              <div><dt>Landmark</dt><dd>In front of Hathaikheda Dam</dd></div>
-            </dl>
-          </article>
-
-          <article class="card loc-card">
-            <img class="loc-photo" src="assets/images/administrative-block.webp" width="800" height="500" loading="lazy" alt="TIT emblem: Vidya Par Bhushanam, Estd. 1999">
-            <div class="loc-head"><span class="loc-code" aria-hidden="true">AD</span><h3>Administrative Block</h3></div>
-            <p>The institute's administration, where admission and office enquiries are handled.</p>
-            <dl class="info">
-              <div><dt>Director</dt><dd>Dr. Vikas Gupta</dd></div>
-              <div><dt>Admission enquiry</dt><dd><a href="tel:+917552751679">+91 755 2751679</a></dd></div>
-            </dl>
-          </article>
-
-          <article class="card loc-card">
-            <img class="loc-photo" src="assets/images/academic-blocks.webp" width="800" height="500" loading="lazy" alt="TIT academic block main building">
-            <div class="loc-head"><span class="loc-code" aria-hidden="true">AC</span><h3>Academic Blocks</h3></div>
-            <p>Classrooms, tutorial rooms and seminar halls for Engineering, MCA and MBA programmes.</p>
-            <dl class="info">
-              <div><dt>Smart classrooms</dt><dd>337 <span class="tag">Group</span></dd></div>
-              <div><dt>Seminar halls</dt><dd>26 <span class="tag">Group</span></dd></div>
-            </dl>
-          </article>
-
-          <article class="card loc-card">
-            <img class="loc-photo" src="assets/images/cse-department.webp" width="800" height="500" loading="lazy" alt="Students in the CSE department DBMS lab">
-            <div class="loc-head"><span class="loc-code" aria-hidden="true">CS</span><h3>Computer Science Department</h3></div>
-            <p>The Department of Computer Science and Engineering, offering B.Tech and M.Tech programmes under RGPV.</p>
-            <dl class="info">
-              <div><dt>Head of Department</dt><dd>Dr. Kiran Pandey</dd></div>
-              <div><dt>Industry tie-up</dt><dd>Red Hat Academy (RHCSA)</dd></div>
-            </dl>
-          </article>
-
-          <article class="card loc-card">
-            <img class="loc-photo" src="assets/images/library.webp" width="800" height="500" loading="lazy" alt="Students reading in the TIT library">
-            <div class="loc-head"><span class="loc-code" aria-hidden="true">LB</span><h3>Library</h3></div>
-            <p>A fully classified and automated library for Engineering, M.Tech, MBA and MCA students, with DELNET and e-journal access.</p>
-            <dl class="info">
-              <div><dt>Collection</dt><dd>48,000+ books, 425+ online journals</dd></div>
-              <div><dt>Area</dt><dd>6,950 sq. ft.</dd></div>
-            </dl>
-          </article>
-
-          <article class="card loc-card">
-            <img class="loc-photo" src="assets/images/computer-labs.webp" width="800" height="500" loading="lazy" alt="Students working in a TIT computer lab">
-            <div class="loc-head"><span class="loc-code" aria-hidden="true">CL</span><h3>Computer Labs</h3></div>
-            <p>Hi-tech labs with HP, Lenovo and Apple machines on a dedicated leased-line connection.</p>
-            <dl class="info">
-              <div><dt>Computers</dt><dd>5,915 <span class="tag">Group</span></dd></div>
-              <div><dt>Internet</dt><dd>552 Mbps leased line <span class="tag">Group</span></dd></div>
-            </dl>
-          </article>
-
-          <article class="card loc-card">
-            <img class="loc-photo" src="assets/images/canteen.webp" width="800" height="500" loading="lazy" alt="TIT canteen with students at tables">
-            <div class="loc-head"><span class="loc-code" aria-hidden="true">CN</span><h3>Canteen</h3></div>
-            <p>A centrally located canteen with spacious seating, serving refreshments, beverages and a varied lunch menu at affordable rates.</p>
-            <dl class="info">
-              <div><dt>Position</dt><dd>Centrally located</dd></div>
-              <div><dt>Serves</dt><dd>Snacks, beverages, lunch</dd></div>
-            </dl>
-          </article>
-
-          <article class="card loc-card">
-            <img class="loc-photo" src="assets/images/auditorium.webp" width="800" height="500" loading="lazy" alt="Audience seated inside the TIT auditorium">
-            <div class="loc-head"><span class="loc-code" aria-hidden="true">AU</span><h3>Auditorium</h3></div>
-            <p>The main hall for events, seminars, placement days and graduation ceremonies.</p>
-            <dl class="info">
-              <div><dt>Seating capacity</dt><dd>1,500 students <span class="tag">Group</span></dd></div>
-              <div><dt>Used for</dt><dd>Events and seminars</dd></div>
-            </dl>
-          </article>
-
-          <article class="card loc-card">
-            <img class="loc-photo" src="assets/images/parking.webp" width="800" height="500" loading="lazy" alt="Yellow TIT Group buses parked on campus">
-            <div class="loc-head"><span class="loc-code" aria-hidden="true">PK</span><h3>Parking Area</h3></div>
-            <p>The area for visitors' vehicles and the campus transport buses that connect TIT with the city.</p>
-            <dl class="info">
-              <div><dt>Bus fleet</dt><dd>115 buses <span class="tag">Group</span></dd></div>
-              <div><dt>Access</dt><dd>Through the Main Gate</dd></div>
-            </dl>
-          </article>
-        </div>
+        <ol class="directory">
+          <li class="dir-row" id="loc-mg" style="--i:0">
+            <span class="code" aria-hidden="true">MG</span>
+            <img class="dir-photo" src="assets/images/main-gate.webp" width="800" height="500" loading="lazy" alt="TIT main entrance gate with the Technocrats arch">
+            <div class="dir-main">
+              <h3>Main Gate</h3>
+              <p>The entry point to the TIT campus, on the main route of Raisen Road in Anand Nagar.</p>
+            </div>
+            <dl class="dir-facts"><div><dt>Address</dt><dd>P.B. No. 24, Post Piplani, BHEL, Bhopal 462021</dd></div><div><dt>Landmark</dt><dd>In front of Hathaikheda Dam</dd></div></dl>
+            <p class="dir-cost"><span class="dir-cost-n">0</span><span class="dir-cost-l">start</span></p>
+          </li>
+          <li class="dir-row" id="loc-ad" style="--i:1">
+            <span class="code" aria-hidden="true">AD</span>
+            <img class="dir-photo" src="assets/images/administrative-block.webp" width="800" height="500" loading="lazy" alt="TIT emblem: Vidya Par Bhushanam, Estd. 1999">
+            <div class="dir-main">
+              <h3>Administrative Block</h3>
+              <p>The institute's administration, where admission and office enquiries are handled.</p>
+            </div>
+            <dl class="dir-facts"><div><dt>Director</dt><dd>Dr. Vikas Gupta</dd></div><div><dt>Admission enquiry</dt><dd><a href="tel:+917552751679">+91 755 2751679</a></dd></div></dl>
+            <p class="dir-cost"><span class="dir-cost-n">3</span><span class="dir-cost-l">from gate</span></p>
+          </li>
+          <li class="dir-row" id="loc-ac" style="--i:2">
+            <span class="code" aria-hidden="true">AC</span>
+            <img class="dir-photo" src="assets/images/academic-blocks.webp" width="800" height="500" loading="lazy" alt="TIT academic block main building">
+            <div class="dir-main">
+              <h3>Academic Blocks</h3>
+              <p>Classrooms, tutorial rooms and seminar halls for Engineering, MCA and MBA programmes.</p>
+            </div>
+            <dl class="dir-facts"><div><dt>Smart classrooms</dt><dd>337 <span class="tag" title="Figure for the whole TIT Group campus">Group</span></dd></div><div><dt>Seminar halls</dt><dd>26 <span class="tag" title="Figure for the whole TIT Group campus">Group</span></dd></div></dl>
+            <p class="dir-cost"><span class="dir-cost-n">5</span><span class="dir-cost-l">from gate</span></p>
+          </li>
+          <li class="dir-row" id="loc-cs" style="--i:3">
+            <span class="code" aria-hidden="true">CS</span>
+            <img class="dir-photo" src="assets/images/cse-department.webp" width="800" height="500" loading="lazy" alt="Students in the CSE department DBMS lab">
+            <div class="dir-main">
+              <h3>Computer Science Department</h3>
+              <p>The Department of Computer Science and Engineering, offering B.Tech and M.Tech programmes under RGPV.</p>
+            </div>
+            <dl class="dir-facts"><div><dt>Head of Department</dt><dd>Dr. Kiran Pandey</dd></div><div><dt>Industry tie-up</dt><dd>Red Hat Academy (RHCSA)</dd></div></dl>
+            <p class="dir-cost"><span class="dir-cost-n">6</span><span class="dir-cost-l">from gate</span></p>
+          </li>
+          <li class="dir-row" id="loc-lb" style="--i:4">
+            <span class="code" aria-hidden="true">LB</span>
+            <img class="dir-photo" src="assets/images/library.webp" width="800" height="500" loading="lazy" alt="Students reading in the TIT library">
+            <div class="dir-main">
+              <h3>Library</h3>
+              <p>A fully classified and automated library for Engineering, M.Tech, MBA and MCA students, with DELNET and e-journal access.</p>
+            </div>
+            <dl class="dir-facts"><div><dt>Collection</dt><dd>48,000+ books, 425+ online journals</dd></div><div><dt>Area</dt><dd>6,950 sq. ft.</dd></div></dl>
+            <p class="dir-cost"><span class="dir-cost-n">7</span><span class="dir-cost-l">from gate</span></p>
+          </li>
+          <li class="dir-row" id="loc-cl" style="--i:5">
+            <span class="code" aria-hidden="true">CL</span>
+            <img class="dir-photo" src="assets/images/computer-labs.webp" width="800" height="500" loading="lazy" alt="Students working in a TIT computer lab">
+            <div class="dir-main">
+              <h3>Computer Labs</h3>
+              <p>Hi-tech labs with HP, Lenovo and Apple machines on a dedicated leased-line connection.</p>
+            </div>
+            <dl class="dir-facts"><div><dt>Computers</dt><dd>5,915 <span class="tag" title="Figure for the whole TIT Group campus">Group</span></dd></div><div><dt>Internet</dt><dd>552 Mbps leased line <span class="tag" title="Figure for the whole TIT Group campus">Group</span></dd></div></dl>
+            <p class="dir-cost"><span class="dir-cost-n">7</span><span class="dir-cost-l">from gate</span></p>
+          </li>
+          <li class="dir-row" id="loc-cn" style="--i:6">
+            <span class="code" aria-hidden="true">CN</span>
+            <img class="dir-photo" src="assets/images/canteen.webp" width="800" height="500" loading="lazy" alt="TIT canteen with students at tables">
+            <div class="dir-main">
+              <h3>Canteen</h3>
+              <p>A centrally located canteen with spacious seating, serving refreshments, beverages and a varied lunch menu at affordable rates.</p>
+            </div>
+            <dl class="dir-facts"><div><dt>Position</dt><dd>Centrally located</dd></div><div><dt>Serves</dt><dd>Snacks, beverages, lunch</dd></div></dl>
+            <p class="dir-cost"><span class="dir-cost-n">8</span><span class="dir-cost-l">from gate</span></p>
+          </li>
+          <li class="dir-row" id="loc-au" style="--i:7">
+            <span class="code" aria-hidden="true">AU</span>
+            <img class="dir-photo" src="assets/images/auditorium.webp" width="800" height="500" loading="lazy" alt="Audience seated inside the TIT auditorium">
+            <div class="dir-main">
+              <h3>Auditorium</h3>
+              <p>The main hall for events, seminars, placement days and graduation ceremonies.</p>
+            </div>
+            <dl class="dir-facts"><div><dt>Seating capacity</dt><dd>1,500 students <span class="tag" title="Figure for the whole TIT Group campus">Group</span></dd></div><div><dt>Used for</dt><dd>Events and seminars</dd></div></dl>
+            <p class="dir-cost"><span class="dir-cost-n">8</span><span class="dir-cost-l">from gate</span></p>
+          </li>
+          <li class="dir-row" id="loc-pk" style="--i:8">
+            <span class="code" aria-hidden="true">PK</span>
+            <img class="dir-photo" src="assets/images/parking.webp" width="800" height="500" loading="lazy" alt="Yellow TIT Group buses parked on campus">
+            <div class="dir-main">
+              <h3>Parking Area</h3>
+              <p>The area for visitors' vehicles and the campus transport buses that connect TIT with the city.</p>
+            </div>
+            <dl class="dir-facts"><div><dt>Bus fleet</dt><dd>115 buses <span class="tag" title="Figure for the whole TIT Group campus">Group</span></dd></div><div><dt>Access</dt><dd>Through the Main Gate</dd></div></dl>
+            <p class="dir-cost"><span class="dir-cost-n">2</span><span class="dir-cost-l">from gate</span></p>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -178,20 +176,19 @@
     <section id="navigation" class="section section-alt" aria-labelledby="navigation-title">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow">Section 02</p>
+          <p class="eyebrow"><span class="sec-n">02</span>Route map</p>
           <h2 id="navigation-title">Campus Route Map</h2>
-          <p class="section-lead">Every photo is a place on campus. Lines show which places connect, and the number on a line is the walking cost. The <strong>green path</strong> is the shortest walk from the Main Gate to the Computer Labs.</p>
+          <p class="section-lead">Every photo is a place on campus. Lines show which places connect, and the number on a line is the walking cost. The <strong class="hl">green path</strong> is the shortest walk from the Main Gate to the Computer Labs.</p>
         </header>
 
-        <ul class="legend-row" aria-label="How to read the map">
-          <li><span class="lg lg-route" aria-hidden="true"></span>Shortest route</li>
-          <li><span class="lg lg-other" aria-hidden="true"></span>Other path</li>
-          <li><span class="lg lg-cost" aria-hidden="true">3</span>Walking cost</li>
-          <li><span class="lg lg-step" aria-hidden="true">1</span>Step number</li>
-        </ul>
-
         <div class="nav-layout">
-          <figure class="card graph-card">
+          <figure class="panel graph-card">
+            <ul class="legend-row" aria-label="How to read the map">
+              <li><span class="lg lg-route" aria-hidden="true"></span>Shortest route</li>
+              <li><span class="lg lg-other" aria-hidden="true"></span>Other path</li>
+              <li><span class="lg lg-cost" aria-hidden="true">3</span>Walking cost</li>
+              <li><span class="lg lg-step" aria-hidden="true">1</span>Step number</li>
+            </ul>
             <svg class="graph graph-wide" viewBox="20 10 860 625" role="img" aria-labelledby="gw">
             <title id="gw">Campus route map: shortest walk from Main Gate to Computer Labs is Main Gate, Admin Block, Academic Blocks, CSE Dept, Computer Labs, total cost 7.</title>
             <defs>
@@ -260,7 +257,7 @@
             <circle class="step" cx="814" cy="396" r="12"/><text class="step-t" x="814" y="400">5</text>
             </g>
             </g></svg>
-            <svg class="graph graph-portrait" viewBox="0 0 380 830" role="img" aria-labelledby="gp">
+<svg class="graph graph-portrait" viewBox="0 0 380 830" role="img" aria-labelledby="gp">
             <title id="gp">Campus route map: shortest walk from Main Gate to Computer Labs is Main Gate, Admin Block, Academic Blocks, CSE Dept, Computer Labs, total cost 7.</title>
             <defs>
             <clipPath id="gp-c-MG"><circle cx="110" cy="590" r="34"/></clipPath>
@@ -332,19 +329,13 @@
           </figure>
 
           <div class="nav-side">
-            <article class="card route-card">
+            <article class="panel route-card">
               <h3>Main Gate to Computer Labs</h3>
-              <ol class="route-steps">
-                <li><img src="assets/images/main-gate-thumb.webp" width="160" height="160" alt=""><div><strong>Main Gate</strong><span>Start here</span></div></li>
-                <li><img src="assets/images/administrative-block-thumb.webp" width="160" height="160" alt=""><div><strong>Admin Block</strong><span>Walk cost 3</span></div></li>
-                <li><img src="assets/images/academic-blocks-thumb.webp" width="160" height="160" alt=""><div><strong>Academic Blocks</strong><span>Walk cost 2</span></div></li>
-                <li><img src="assets/images/cse-department-thumb.webp" width="160" height="160" alt=""><div><strong>CSE Dept</strong><span>Walk cost 1</span></div></li>
-                <li><img src="assets/images/computer-labs-thumb.webp" width="160" height="160" alt=""><div><strong>Computer Labs</strong><span>Walk cost 1, you have arrived</span></div></li>
-              </ol>
+              <ol class="route-steps"><li><img src="assets/images/main-gate-thumb.webp" width="160" height="160" alt=""><div><strong>Main Gate</strong><span>Start here</span></div><span class="run">0</span></li><li><img src="assets/images/administrative-block-thumb.webp" width="160" height="160" alt=""><div><strong>Admin Block</strong><span>Walk cost 3</span></div><span class="run">3</span></li><li><img src="assets/images/academic-blocks-thumb.webp" width="160" height="160" alt=""><div><strong>Academic Blocks</strong><span>Walk cost 2</span></div><span class="run">5</span></li><li><img src="assets/images/cse-department-thumb.webp" width="160" height="160" alt=""><div><strong>CSE Dept</strong><span>Walk cost 1</span></div><span class="run">6</span></li><li><img src="assets/images/computer-labs-thumb.webp" width="160" height="160" alt=""><div><strong>Computer Labs</strong><span>Walk cost 1, you have arrived</span></div><span class="run">7</span></li></ol>
               <p class="route-total">Total cost <strong>3 + 2 + 1 + 1 = 7</strong></p>
             </article>
 
-            <article class="card">
+            <article class="panel">
               <h3>All connections</h3>
               <ul class="adj-list">
                 <li><span>Main Gate</span><span>Parking 2, Admin Block 3</span></li>
@@ -364,15 +355,14 @@
     <section id="algorithms" class="section" aria-labelledby="algorithms-title">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow">Section 03</p>
+          <p class="eyebrow"><span class="sec-n">03</span>Under the hood</p>
           <h2 id="algorithms-title">Core Algorithms</h2>
           <p class="section-lead">Four ideas behind every route finder. Each example runs on the campus graph above, starting from the Main Gate.</p>
         </header>
 
         <div class="algo-grid">
-          <article class="card algo-card">
-            <p class="algo-num">01</p>
-            <h3>BFS <span class="muted">Breadth First Search</span></h3>
+          <article class="algo">
+            <header class="algo-head"><span class="algo-num">01</span><h3>BFS <span class="muted">Breadth First Search</span></h3><span class="ds">Queue</span></header>
             <p>Explores the graph level by level: first every place one step away, then every place two steps away, and so on.</p>
             <h4>Working principle</h4>
             <p>Uses a <strong>queue</strong> (first in, first out). Visit a node, add its unvisited neighbours to the back of the queue, then take the next node from the front.</p>
@@ -387,9 +377,8 @@
             <p class="note">Best for: the route with the fewest stops when every edge counts the same.</p>
           </article>
 
-          <article class="card algo-card">
-            <p class="algo-num">02</p>
-            <h3>DFS <span class="muted">Depth First Search</span></h3>
+          <article class="algo">
+            <header class="algo-head"><span class="algo-num">02</span><h3>DFS <span class="muted">Depth First Search</span></h3><span class="ds">Stack</span></header>
             <p>Goes as deep as possible along one path, and only backtracks when it reaches a place with no new neighbours.</p>
             <h4>Working principle</h4>
             <p>Uses a <strong>stack</strong> (last in, first out) or recursion. Visit a node, move to its first unvisited neighbour, and step back when stuck.</p>
@@ -400,9 +389,8 @@
             <p class="note">Best for: checking if a place is reachable at all, and exploring every route.</p>
           </article>
 
-          <article class="card algo-card">
-            <p class="algo-num">03</p>
-            <h3>Dijkstra's Algorithm</h3>
+          <article class="algo">
+            <header class="algo-head"><span class="algo-num">03</span><h3>Dijkstra's Algorithm</h3><span class="ds">Priority</span></header>
             <p>Finds the cheapest distance from one start place to every other place when edges have different weights.</p>
             <h4>Working principle</h4>
             <p>Give the start distance 0 and the rest infinity. Repeatedly pick the unvisited place with the smallest distance, then <strong>relax</strong> its edges: if going through it is cheaper, update the neighbour's distance.</p>
@@ -417,7 +405,7 @@
                   <tr><td>Academic Blocks</td><td>5</td><td>Admin Block</td></tr>
                   <tr><td>CSE Dept</td><td>6</td><td>Academic Blocks</td></tr>
                   <tr><td>Library</td><td>7</td><td>Academic Blocks</td></tr>
-                  <tr><td>Computer Labs</td><td>7</td><td>CSE Dept</td></tr>
+                  <tr class="tr-hl"><td>Computer Labs</td><td>7</td><td>CSE Dept</td></tr>
                   <tr><td>Auditorium</td><td>8</td><td>Admin Block</td></tr>
                   <tr><td>Canteen</td><td>8</td><td>Academic Blocks</td></tr>
                 </tbody>
@@ -426,9 +414,8 @@
             <p class="note">Works only with non-negative weights, which walking distances always are.</p>
           </article>
 
-          <article class="card algo-card">
-            <p class="algo-num">04</p>
-            <h3>Shortest Path</h3>
+          <article class="algo">
+            <header class="algo-head"><span class="algo-num">04</span><h3>Shortest Path</h3><span class="ds">Parents</span></header>
             <p>The route between two places whose edge weights add up to the smallest total. BFS gives it for equal weights, Dijkstra for different weights.</p>
             <h4>Working principle</h4>
             <p>Run the search, remember which place each node was reached from, then trace back from the destination to the start.</p>
@@ -444,27 +431,27 @@
     </section>
 
     <!-- ABOUT -->
-    <section id="about" class="section section-alt" aria-labelledby="about-title">
+    <section id="about" class="about" aria-labelledby="about-title">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow">Section 04</p>
+          <p class="eyebrow"><span class="sec-n">04</span>Project</p>
           <h2 id="about-title">About</h2>
         </header>
         <div class="about-grid">
-          <article class="card">
+          <div>
             <h3>Project name</h3>
             <p>TIT Bhopal Campus Navigation</p>
-          </article>
-          <article class="card">
+          </div>
+          <div>
             <h3>Institution</h3>
             <p>Technocrats Institute of Technology, Bhopal</p>
             <p class="muted">Anand Nagar, in front of Hathaikheda Dam, Post Piplani, BHEL, Bhopal 462021</p>
-          </article>
-          <article class="card">
+          </div>
+          <div>
             <h3>Purpose</h3>
             <p>To help students and visitors find important places on campus, and to explain in simple words how BFS, DFS, Dijkstra's algorithm and shortest path work in route finding.</p>
-          </article>
-          <article class="card">
+          </div>
+          <div>
             <h3>Information sources</h3>
             <ul class="src-list">
               <li><a href="https://technocratsbhopal.net/">TIT official website</a></li>
@@ -473,7 +460,7 @@
               <li><a href="https://technocratsgroup.edu.in/">TIT Technocrats Group website</a></li>
               <li><a href="https://collegedunia.com/college/15442-technocrats-institute-of-technology-tit-bhopal/gallery">Campus photos: Collegedunia TIT gallery</a></li>
             </ul>
-          </article>
+          </div>
         </div>
       </div>
     </section>
