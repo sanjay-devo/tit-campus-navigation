@@ -201,29 +201,12 @@ strong { font-weight: 700; }
 /* ---------- Route map ---------- */
 .nav-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
 .graph-wide { max-width: 900px; margin: 0 auto; }
-.legend-row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 10px; font-size: 13px; color: var(--body); font-weight: 500; }
-.legend-row li { display: inline-flex; align-items: center; gap: 8px; }
-.lg { display: inline-grid; place-items: center; }
-.lg-route { width: 26px; height: 5px; border-radius: 3px; background: var(--green); }
-.lg-other { width: 26px; border-top: 2px dashed var(--line-2); }
-.lg-cost { width: 22px; height: 22px; border-radius: 50%; border: 1.5px solid var(--muted); font-size: 11px; font-weight: 700; color: var(--ink); }
-.lg-step { width: 22px; height: 22px; border-radius: 50%; background: var(--yellow); border: 1.5px solid var(--ink); font-size: 11px; font-weight: 800; color: var(--ink); }
-
 .graph { width: 100%; height: auto; }
 .graph-portrait { display: none; max-width: 440px; margin: 0 auto; }
-.graph .e-other { stroke: var(--line-2); stroke-width: 3; stroke-dasharray: 6 6; }
-.graph .e-route { stroke: var(--green); stroke-width: 7; stroke-linecap: round; }
-.graph .w circle { fill: var(--canvas); stroke: var(--muted); stroke-width: 1.5; }
-.graph .w-route circle { fill: var(--yellow); stroke: var(--ink); }
-.graph .w text { font-family: var(--font); font-size: 13px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
-.graph .ring { fill: var(--canvas); stroke: var(--line-2); stroke-width: 3; }
-.graph .n-route .ring { stroke: var(--green); stroke-width: 4; }
-.graph .label-bg { fill: var(--canvas); stroke: var(--line-2); rx: 4; }
-.graph .n-route .label-bg { fill: var(--ink); stroke: var(--ink); }
-.graph .label { font-family: var(--font); font-size: 13px; font-weight: 700; fill: var(--ink); text-anchor: middle; }
-.graph .n-route .label { fill: #fff; }
-.graph .step { fill: var(--yellow); stroke: var(--ink); stroke-width: 1.5; }
-.graph .step-t { font-family: var(--font); font-size: 12px; font-weight: 800; fill: var(--ink); text-anchor: middle; }
+.graph .e-path { stroke: var(--line-2); stroke-width: 6; stroke-linecap: round; }
+.graph .ring { fill: var(--canvas); stroke: var(--ink); stroke-width: 3; }
+.graph .label-bg { fill: var(--ink); stroke: var(--ink); rx: 4; }
+.graph .label { font-family: var(--font); font-size: 13px; font-weight: 700; fill: #fff; text-anchor: middle; }
 .graph-card figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
 
