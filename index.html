@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TIT Bhopal Campus Navigation: key campus locations of Technocrats Institute of Technology, Bhopal and the graph algorithms used to find routes (BFS, DFS, Dijkstra, Shortest Path).">
+  <meta name="description" content="TIT Bhopal Campus Navigation: key campus locations of Technocrats Institute of Technology, Bhopal and a campus route map.">
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#1f1f1f">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -32,7 +32,7 @@
         <div class="hero-copy">
           <p class="eyebrow">Technocrats Institute of Technology, Bhopal</p>
           <h1 id="home-title">TIT Bhopal Campus Navigation</h1>
-          <p class="lead">A simple guide to the main places on the TIT campus, and a plain explanation of the graph algorithms that apps use to find a route from one place to another.</p>
+          <p class="lead">A simple guide to the main places on the TIT campus, and the shortest walk from one place to another.</p>
 
           <a class="board" href="#navigation" aria-label="Shortest route from Main Gate to Computer Labs, total walking cost 7. Open the route map.">
             <span class="board-top">
@@ -47,7 +47,6 @@
 
           <div class="hero-actions">
             <a class="btn btn-primary" href="#locations">Explore campus locations</a>
-            <a class="btn btn-ghost" href="#algorithms">How routes are found</a>
           </div>
         </div>
 
@@ -325,7 +324,7 @@
             <circle class="step" cx="324" cy="566" r="12"/><text class="step-t" x="324" y="570">5</text>
             </g>
             </g></svg>
-            <figcaption>A teaching model of how the nine places link up, not a surveyed map. The costs are example values used by the algorithms below.</figcaption>
+            <figcaption>A teaching model of how the nine places link up, not a surveyed map. The costs are example values.</figcaption>
           </figure>
 
           <div class="nav-side">
@@ -351,90 +350,12 @@
       </div>
     </section>
 
-    <!-- ALGORITHMS -->
-    <section id="algorithms" class="section" aria-labelledby="algorithms-title">
-      <div class="container">
-        <header class="section-head">
-          <p class="eyebrow"><span class="sec-n">03</span>Under the hood</p>
-          <h2 id="algorithms-title">Core Algorithms</h2>
-          <p class="section-lead">Four ideas behind every route finder. Each example runs on the campus graph above, starting from the Main Gate.</p>
-        </header>
-
-        <div class="algo-grid">
-          <article class="algo">
-            <header class="algo-head"><span class="algo-num">01</span><h3>BFS <span class="muted">Breadth First Search</span></h3><span class="ds">Queue</span></header>
-            <p>Explores the graph level by level: first every place one step away, then every place two steps away, and so on.</p>
-            <h4>Working principle</h4>
-            <p>Uses a <strong>queue</strong> (first in, first out). Visit a node, add its unvisited neighbours to the back of the queue, then take the next node from the front.</p>
-            <h4>Example from Main Gate</h4>
-            <ol class="levels">
-              <li><span class="lvl">Level 0</span><span class="chips"><span class="chip">Main Gate</span></span></li>
-              <li><span class="lvl">Level 1</span><span class="chips"><span class="chip">Parking</span><span class="chip">Admin Block</span></span></li>
-              <li><span class="lvl">Level 2</span><span class="chips"><span class="chip">Academic Blocks</span><span class="chip">Auditorium</span></span></li>
-              <li><span class="lvl">Level 3</span><span class="chips"><span class="chip">CSE Dept</span><span class="chip">Library</span><span class="chip">Canteen</span></span></li>
-              <li><span class="lvl">Level 4</span><span class="chips"><span class="chip">Computer Labs</span></span></li>
-            </ol>
-            <p class="note">Best for: the route with the fewest stops when every edge counts the same.</p>
-          </article>
-
-          <article class="algo">
-            <header class="algo-head"><span class="algo-num">02</span><h3>DFS <span class="muted">Depth First Search</span></h3><span class="ds">Stack</span></header>
-            <p>Goes as deep as possible along one path, and only backtracks when it reaches a place with no new neighbours.</p>
-            <h4>Working principle</h4>
-            <p>Uses a <strong>stack</strong> (last in, first out) or recursion. Visit a node, move to its first unvisited neighbour, and step back when stuck.</p>
-            <h4>Example from Main Gate</h4>
-            <ol class="path">
-              <li>Main Gate</li><li>Parking</li><li class="back">back to Main Gate</li><li>Admin Block</li><li>Academic Blocks</li><li>CSE Dept</li><li>Computer Labs</li><li class="back">back to Academic Blocks</li><li>Library</li><li>Canteen</li><li>Auditorium</li>
-            </ol>
-            <p class="note">Best for: checking if a place is reachable at all, and exploring every route.</p>
-          </article>
-
-          <article class="algo">
-            <header class="algo-head"><span class="algo-num">03</span><h3>Dijkstra's Algorithm</h3><span class="ds">Priority</span></header>
-            <p>Finds the cheapest distance from one start place to every other place when edges have different weights.</p>
-            <h4>Working principle</h4>
-            <p>Give the start distance 0 and the rest infinity. Repeatedly pick the unvisited place with the smallest distance, then <strong>relax</strong> its edges: if going through it is cheaper, update the neighbour's distance.</p>
-            <h4>Final distances from Main Gate</h4>
-            <div class="table-wrap">
-              <table>
-                <thead><tr><th scope="col">Place</th><th scope="col">Cost</th><th scope="col">Reached via</th></tr></thead>
-                <tbody>
-                  <tr><td>Main Gate</td><td>0</td><td>Start</td></tr>
-                  <tr><td>Parking</td><td>2</td><td>Main Gate</td></tr>
-                  <tr><td>Admin Block</td><td>3</td><td>Main Gate</td></tr>
-                  <tr><td>Academic Blocks</td><td>5</td><td>Admin Block</td></tr>
-                  <tr><td>CSE Dept</td><td>6</td><td>Academic Blocks</td></tr>
-                  <tr><td>Library</td><td>7</td><td>Academic Blocks</td></tr>
-                  <tr class="tr-hl"><td>Computer Labs</td><td>7</td><td>CSE Dept</td></tr>
-                  <tr><td>Auditorium</td><td>8</td><td>Admin Block</td></tr>
-                  <tr><td>Canteen</td><td>8</td><td>Academic Blocks</td></tr>
-                </tbody>
-              </table>
-            </div>
-            <p class="note">Works only with non-negative weights, which walking distances always are.</p>
-          </article>
-
-          <article class="algo">
-            <header class="algo-head"><span class="algo-num">04</span><h3>Shortest Path</h3><span class="ds">Parents</span></header>
-            <p>The route between two places whose edge weights add up to the smallest total. BFS gives it for equal weights, Dijkstra for different weights.</p>
-            <h4>Working principle</h4>
-            <p>Run the search, remember which place each node was reached from, then trace back from the destination to the start.</p>
-            <h4>Example: Main Gate to Computer Labs</h4>
-            <ol class="path path-route">
-              <li>Main Gate</li><li>Admin Block</li><li>Academic Blocks</li><li>CSE Dept</li><li>Computer Labs</li>
-            </ol>
-            <p class="sum">Total cost: 3 + 2 + 1 + 1 = <strong>7</strong></p>
-            <p class="note">Any other route to Computer Labs costs more, so this one is the shortest.</p>
-          </article>
-        </div>
-      </div>
-    </section>
 
     <!-- ABOUT -->
     <section id="about" class="about" aria-labelledby="about-title">
       <div class="container">
         <header class="section-head">
-          <p class="eyebrow"><span class="sec-n">04</span>Project</p>
+          <p class="eyebrow"><span class="sec-n">03</span>Project</p>
           <h2 id="about-title">About</h2>
         </header>
         <div class="about-grid">
@@ -449,7 +370,7 @@
           </div>
           <div>
             <h3>Purpose</h3>
-            <p>To help students and visitors find important places on campus, and to explain in simple words how BFS, DFS, Dijkstra's algorithm and shortest path work in route finding.</p>
+            <p>To help students and visitors find important places on campus, and see how those places connect as a navigation graph.</p>
           </div>
           <div>
             <h3>Information sources</h3>
