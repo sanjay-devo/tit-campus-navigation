@@ -190,7 +190,7 @@ strong { font-weight: 700; }
 .directory { border-top: 2px solid var(--ink); }
 .dir-row {
   display: grid;
-  grid-template-columns: 44px 168px minmax(0, 1fr) minmax(0, 300px) 64px;
+  grid-template-columns: 168px minmax(0, 1fr) minmax(0, 300px) 64px;
   gap: 20px;
   align-items: center;
   padding: 18px 0;
@@ -214,7 +214,8 @@ strong { font-weight: 700; }
 .panel h3 { font-size: 16px; font-weight: 700; margin-bottom: 14px; }
 
 /* ---------- Route map ---------- */
-.nav-layout { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 20px; align-items: start; }
+.nav-layout { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; }
+.graph-wide { max-width: 900px; margin: 0 auto; }
 .legend-row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-bottom: 10px; font-size: 13px; color: var(--body); font-weight: 500; }
 .legend-row li { display: inline-flex; align-items: center; gap: 8px; }
 .lg { display: inline-grid; place-items: center; }
@@ -240,27 +241,6 @@ strong { font-weight: 700; }
 .graph .step-t { font-family: var(--font); font-size: 12px; font-weight: 800; fill: var(--ink); text-anchor: middle; }
 .graph-card figcaption { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 13px; color: var(--muted); }
 
-.nav-side { display: grid; gap: 20px; }
-
-/* Transit-line steps */
-.route-steps { position: relative; display: grid; gap: 0; }
-.route-steps::before {
-  content: ""; position: absolute; left: 21px; top: 22px; bottom: 22px; width: 4px;
-  background: var(--green); border-radius: 2px;
-}
-.route-steps li { position: relative; display: grid; grid-template-columns: 46px 1fr auto; gap: 12px; align-items: center; padding: 7px 0; }
-.route-steps img { width: 46px; height: 46px; border-radius: 50%; object-fit: cover; border: 3px solid var(--green); background: var(--canvas); }
-.route-steps strong { display: block; font-size: 14px; line-height: 1.25; }
-.route-steps span { display: block; font-size: 12.5px; color: var(--muted); }
-.route-steps .run { min-width: 28px; padding: 2px 6px; border-radius: var(--r-xs); background: var(--base); color: var(--ink); font-weight: 700; text-align: center; }
-.route-steps li:last-child .run { background: var(--yellow); }
-.route-total { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--body); }
-.route-total strong { color: var(--ink); }
-
-.adj-list li { display: grid; grid-template-columns: 120px 1fr; gap: 10px; padding: 8px 0; border-top: 1px solid var(--line); font-size: 13.5px; }
-.adj-list li:first-child { border-top: 0; padding-top: 0; }
-.adj-list li span:first-child { font-weight: 700; }
-.adj-list li span:last-child { color: var(--body); }
 
 /* ---------- About ---------- */
 .about { padding: clamp(48px, 7vw, 80px) 0; background: var(--ink); color: #e9eaeb; }
@@ -289,12 +269,11 @@ strong { font-weight: 700; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
-  .dir-row { grid-template-columns: 44px 140px minmax(0, 1fr) 64px; }
+  .dir-row { grid-template-columns: 140px minmax(0, 1fr) 64px; }
   .dir-photo { width: 140px; height: 88px; }
-  .dir-facts { grid-column: 3 / 4; grid-row: 2; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
-  .dir-cost { grid-column: 4; grid-row: 1; }
+  .dir-facts { grid-column: 2 / 3; grid-row: 2; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
+  .dir-cost { grid-column: 3; grid-row: 1; }
   .nav-layout { grid-template-columns: 1fr; }
-  .nav-side { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 860px) {
@@ -309,14 +288,12 @@ strong { font-weight: 700; }
   .header-tag { font-size: 12px; }
   .graph-wide { display: none; }
   .graph-portrait { display: block; }
-  .nav-side { grid-template-columns: 1fr; }
   .dir-row {
     grid-template-columns: 96px minmax(0, 1fr) auto;
     grid-template-areas: "photo main cost" "facts facts facts";
     gap: 12px 14px;
     align-items: start;
   }
-  .dir-row .code { display: none; }
   .dir-photo { grid-area: photo; width: 96px; height: 72px; }
   .dir-main { grid-area: main; }
   .dir-main h3 { font-size: 16px; }
@@ -336,5 +313,4 @@ strong { font-weight: 700; }
   .facts > div, .facts > div + div { padding-left: 0; border-left: 0; }
   .facts > div + div { margin-top: 12px; border-top: 1px solid var(--line-2); }
   .dir-facts { grid-template-columns: 1fr; }
-  .adj-list li { grid-template-columns: 1fr; gap: 2px; }
 }
