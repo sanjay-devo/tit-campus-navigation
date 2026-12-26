@@ -190,7 +190,7 @@ strong { font-weight: 700; }
 .directory { border-top: 2px solid var(--ink); }
 .dir-row {
   display: grid;
-  grid-template-columns: 168px minmax(0, 1fr) minmax(0, 300px) 64px;
+  grid-template-columns: 168px minmax(0, 1fr) minmax(0, 320px);
   gap: 20px;
   align-items: center;
   padding: 18px 0;
@@ -205,9 +205,6 @@ strong { font-weight: 700; }
 .dir-facts dt { color: var(--muted); font-size: 11.5px; font-weight: 600; }
 .dir-facts dd { font-weight: 600; line-height: 1.35; }
 .dir-facts a { color: var(--green); font-weight: 700; }
-.dir-cost { display: flex; flex-direction: column; align-items: flex-end; text-align: right; }
-.dir-cost-n { font-size: 26px; font-weight: 800; line-height: 1; }
-.dir-cost-l { margin-top: 4px; font-size: 11px; color: var(--muted); font-weight: 600; white-space: nowrap; }
 
 /* ---------- Panels ---------- */
 .panel { background: var(--canvas); border: 1px solid var(--line); border-radius: var(--r-md); padding: clamp(16px, 2vw, 22px); }
@@ -269,10 +266,9 @@ strong { font-weight: 700; }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1080px) {
-  .dir-row { grid-template-columns: 140px minmax(0, 1fr) 64px; }
+  .dir-row { grid-template-columns: 140px minmax(0, 1fr); }
   .dir-photo { width: 140px; height: 88px; }
   .dir-facts { grid-column: 2 / 3; grid-row: 2; grid-template-columns: 1fr 1fr; gap: 6px 16px; }
-  .dir-cost { grid-column: 3; grid-row: 1; }
   .nav-layout { grid-template-columns: 1fr; }
 }
 
@@ -289,8 +285,8 @@ strong { font-weight: 700; }
   .graph-wide { display: none; }
   .graph-portrait { display: block; }
   .dir-row {
-    grid-template-columns: 96px minmax(0, 1fr) auto;
-    grid-template-areas: "photo main cost" "facts facts facts";
+    grid-template-columns: 96px minmax(0, 1fr);
+    grid-template-areas: "photo main" "facts facts";
     gap: 12px 14px;
     align-items: start;
   }
@@ -298,8 +294,6 @@ strong { font-weight: 700; }
   .dir-main { grid-area: main; }
   .dir-main h3 { font-size: 16px; }
   .dir-main p { font-size: 13.5px; }
-  .dir-cost { grid-area: cost; }
-  .dir-cost-n { font-size: 22px; }
   .dir-facts { grid-area: facts; }
   .hero-photo figcaption { left: 8px; bottom: 8px; font-size: 11px; padding: 4px 8px; }
   .hero-actions .btn { flex: 1 1 auto; }
